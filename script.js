@@ -18,7 +18,6 @@ favoriteButton.classList.add("favorite-button");
 favoriteButton.type = "button";
 favoriteButton.setAttribute("aria-label", `Ajouter ${product.title} aux favoris`);
 
-// On crée les deux icônes de coeur (vide et plein) pour le bouton favoris
 const heartRegular = document.createElement("i");
 heartRegular.classList.add("fa-regular", "fa-heart");
 heartRegular.setAttribute("aria-hidden", "true");
@@ -27,11 +26,9 @@ const heartSolid = document.createElement("i");
 heartSolid.classList.add("fa-solid", "fa-heart", "hidden");
 heartSolid.setAttribute("aria-hidden", "true");
 
-// On ajoute les icônes au bouton favoris
 favoriteButton.appendChild(heartRegular);
 favoriteButton.appendChild(heartSolid);
 
-// On ajoute le bouton favoris à la carte produit
 favoriteButtonWrapper.appendChild(favoriteButton);
 imageContainer.appendChild(favoriteButtonWrapper);
   
