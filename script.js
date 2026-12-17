@@ -1,8 +1,9 @@
 const folderName = "smartphones";
 let products;
-const cardList = document.querySelector("#productsContainer");
+const listedeCarte = document.querySelector("#productsContainer");
 
- function createProductCard(product) {
+function createProductCard(product) {
+
   const card = document.createElement("article");
   card.classList.add("product-card");
 
@@ -10,31 +11,35 @@ const cardList = document.querySelector("#productsContainer");
   imageContainer.classList.add("product-image");
 
   const favoriteButtonWrapper = document.createElement("div");
-favoriteButtonWrapper.classList.add("favorite-button-wrapper", "hidden");
-imageContainer.appendChild(favoriteButtonWrapper);
+  favoriteButtonWrapper.classList.add("favorite-button-wrapper", "hidden");
+  imageContainer.appendChild(favoriteButtonWrapper);
 
-const favoriteButton = document.createElement("button");
-favoriteButton.classList.add("favorite-button");
-favoriteButton.type = "button";
-favoriteButton.setAttribute("aria-label", `Ajouter ${product.title} aux favoris`);
+  const favoriteButton = document.createElement("button");
+  favoriteButton.classList.add("favorite-button");
+  favoriteButton.type = "button";
+  favoriteButton.setAttribute("aria-label", `Ajouter ${product.title} aux favoris`);
 
-// On crée les deux icônes de coeur (vide et plein) pour le bouton favoris
-const heartRegular = document.createElement("i");
-heartRegular.classList.add("fa-regular", "fa-heart");
-heartRegular.setAttribute("aria-hidden", "true");
+  const heartRegular = document.createElement("i");
+  heartRegular.classList.add("fa-regular", "fa-heart");
+  heartRegular.setAttribute("aria-hidden", "true");
 
-const heartSolid = document.createElement("i");
-heartSolid.classList.add("fa-solid", "fa-heart", "hidden");
-heartSolid.setAttribute("aria-hidden", "true");
+  const heartSolid = document.createElement("i");
+  heartSolid.classList.add("fa-solid", "fa-heart", "hidden");
+  heartSolid.setAttribute("aria-hidden", "true");
 
-// On ajoute les icônes au bouton favoris
-favoriteButton.appendChild(heartRegular);
-favoriteButton.appendChild(heartSolid);
 
-// On ajoute le bouton favoris à la carte produit
-favoriteButtonWrapper.appendChild(favoriteButton);
-imageContainer.appendChild(favoriteButtonWrapper);
-  
+  favoriteButton.appendChild(heartRegular);
+  favoriteButton.appendChild(heartSolid);
+
+
+  favoriteButtonWrapper.appendChild(favoriteButton);
+  favoriteButton.addEventListener("click", () => {
+    card.classList.toggle("is-favorite");
+  });
+
+  imageContainer.appendChild(favoriteButtonWrapper);
+  imageContainer.appendChild(favoriteButtonWrapper);
+
   const image = document.createElement("img");
   image.src = product.thumbnail;
   image.alt = product.title;
@@ -43,33 +48,64 @@ imageContainer.appendChild(favoriteButtonWrapper);
   infoContainer.classList.add("product-info");
 
   const title = document.createElement("h3");
-  title.textContent = product.title;
+  title.textContent = product.title
+
+  const marque = document.createElement("p");
+  marque.classList.add("product-brand");
+  marque.textContent = product.brand;
 
   const description = document.createElement("p");
   description.classList.add("product-description");
   description.textContent = product.description;
 
+  const note = document.createElement("div");
+  note.classList.add("product-note", "flex", "align-center", "space-between");
+
+  const rating = document.createElement("span");
+  rating.classList.add("product-rating");
+
+  const star = document.createElement("i");
+  star.classList.add("fa-solid", "fa-star");
+
+  rating.appendChild(star);
+  rating.append(`${product.rating}`);
+
+  const stock = document.createElement("span");
+  stock.classList.add("product-stock");
+  stock.textContent = `${product.stock} en stock`;
+
+  const price = document.createElement("p");
+  price.classList.add("product-price");
+  price.textContent = `${product.price.toFixed(2).replace(".", ",")} € `
+
+
+
+  note.appendChild(rating);
+  note.appendChild(stock);
+
   imageContainer.appendChild(image);
+  infoContainer.appendChild(marque);
   infoContainer.appendChild(title);
   infoContainer.appendChild(description);
+  infoContainer.appendChild(note);
+  infoContainer.appendChild(price);
+
+
+
   card.appendChild(imageContainer);
   card.appendChild(infoContainer);
 
-  return card;
 
+
+  return card;
 }
 
 fetch(`data/${folderName}/products.json`).then(res => res.json()).then(data => {
   products = data.products;
 
   products.forEach((product) => {
-  const card = createProductCard(product);
-
-  cardList.appendChild(card);
-  
+    const card = createProductCard(product);
+    listedeCarte.appendChild(card);
   });
-});
- 
 
-
-  
+})
