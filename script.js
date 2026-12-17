@@ -19,14 +19,21 @@ function createProductCard(product) {
   favoriteButton.type = "button";
   favoriteButton.setAttribute("aria-label", `Ajouter ${product.title} aux favoris`);
 
+<<<<<<< HEAD
   const heartRegular = document.createElement("i");
   heartRegular.classList.add("fa-regular", "fa-heart");
   heartRegular.setAttribute("aria-hidden", "true");
+=======
+const heartRegular = document.createElement("i");
+heartRegular.classList.add("fa-regular", "fa-heart");
+heartRegular.setAttribute("aria-hidden", "true");
+>>>>>>> f06e48716d017a18756bf24b031bdd104ededa94
 
   const heartSolid = document.createElement("i");
   heartSolid.classList.add("fa-solid", "fa-heart", "hidden");
   heartSolid.setAttribute("aria-hidden", "true");
 
+<<<<<<< HEAD
 
   favoriteButton.appendChild(heartRegular);
   favoriteButton.appendChild(heartSolid);
@@ -40,6 +47,14 @@ function createProductCard(product) {
   imageContainer.appendChild(favoriteButtonWrapper);
   imageContainer.appendChild(favoriteButtonWrapper);
 
+=======
+favoriteButton.appendChild(heartRegular);
+favoriteButton.appendChild(heartSolid);
+
+favoriteButtonWrapper.appendChild(favoriteButton);
+imageContainer.appendChild(favoriteButtonWrapper);
+  
+>>>>>>> f06e48716d017a18756bf24b031bdd104ededa94
   const image = document.createElement("img");
   image.src = product.thumbnail;
   image.alt = product.title;
